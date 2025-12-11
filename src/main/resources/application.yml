@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: chat-backend
+  datasource:
+    url: jdbc:h2:mem:chatdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+jwt:
+  secret: your-super-secret-jwt-key-change-this-in-production-environment
+  expiration: 86400000
+
+auth-service:
+  url: http://localhost:8000
